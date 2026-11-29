@@ -1,5 +1,5 @@
 export function isObject(obj: unknown): obj is object {
-	return (typeof obj === "object" || typeof obj === "function") && obj !== null;
+	return !!obj && (typeof obj === "object" || typeof obj === "function");
 }
 
 export function createNullPrototypeObject<O = {}>(obj?: O): O {

@@ -17,7 +17,7 @@ export function toPrimitive(input: unknown): unknown {
 		return input;
 	}
 	const exoticToPrim = (input as { [Symbol.toPrimitive]: unknown })[Symbol.toPrimitive];
-	if (exoticToPrim !== null && exoticToPrim !== undefined) {
+	if (exoticToPrim != null) {
 		// `Date.call`: unbound `Function.prototype.call`
 		// `callFunc.call(exoticToPrim, input, "string")` means `exoticToPrim.call(input, "string")`
 		// throws `TypeError` if `exoticToPrim` isn't a function
