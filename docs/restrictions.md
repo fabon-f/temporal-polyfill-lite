@@ -22,6 +22,10 @@ new Temporal.ZonedDateTime(0n, "Europe/Kiev").equals(new Temporal.ZonedDateTime(
 // incorrect: `false` (Safari versions without native Temporal support, Bun prior to v1.4)
 ```
 
+## handling of `document.all`
+
+This polyfill assumes that user code does not use the legacy `document.all` object or rely on its special behavior defined in [ECMAScript Annex B](https://tc39.es/ecma262/multipage/additional-ecmascript-features-for-web-browsers.html#sec-IsHTMLDDA-internal-slot).
+
 ## `toLocaleString` and `Intl.DateTimeFormat`
 
 ### formatting dates near boundaries
@@ -46,6 +50,10 @@ new Intl.DateTimeFormat("en-US").formatRange(
 	Temporal.PlainTime.from("00:00"),
 ); // "11:00:00 PM – 12:00:00 AM", but `RangeError` in older browsers
 ```
+
+### legacy behavior not implemented
+
+Most JavaScript engines support the legacy behavior known as `ChainDateTimeFormat`. However, since this behavior is "normative optional", this polyfill does not implement it. See [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat) or the [ECMAScript specification](https://tc39.es/ecma402/#sec-chaindatetimeformat) for more details.
 
 ### other `Intl.DateTimeFormat` issues
 
