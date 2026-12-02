@@ -41,46 +41,51 @@ describe("setSystemTimeZoneIdCacheTtl", () => {
 	});
 
 	test("cache is disabled by default", () => {
-		using _tz1 = modifyTimeZone("Europe/London");
+		using stack = new DisposableStack();
+		stack.use(modifyTimeZone("Europe/London"));
 		expect(systemTimeZoneIdentifier()).toEqual("Europe/London");
-		using _tz2 = modifyTimeZone("Asia/Tokyo");
+		stack.use(modifyTimeZone("Asia/Tokyo"));
 		expect(systemTimeZoneIdentifier()).toEqual("Asia/Tokyo");
 	});
 
 	test("clear cache", () => {
-		using _tz1 = modifyTimeZone("Europe/London");
+		using stack = new DisposableStack();
+		stack.use(modifyTimeZone("Europe/London"));
 		setSystemTimeZoneIdCacheTtl(1000);
 		expect(systemTimeZoneIdentifier()).toEqual("Europe/London");
-		using _tz2 = modifyTimeZone("Asia/Tokyo");
+		stack.use(modifyTimeZone("Asia/Tokyo"));
 		setSystemTimeZoneIdCacheTtl(0);
 		setSystemTimeZoneIdCacheTtl(1000);
 		expect(systemTimeZoneIdentifier()).toEqual("Asia/Tokyo");
 	});
 
 	test("disable cache", () => {
-		using _tz1 = modifyTimeZone("Europe/London");
+		using stack = new DisposableStack();
+		stack.use(modifyTimeZone("Europe/London"));
 		setSystemTimeZoneIdCacheTtl(1000);
 		expect(systemTimeZoneIdentifier()).toEqual("Europe/London");
-		using _tz2 = modifyTimeZone("Asia/Tokyo");
+		stack.use(modifyTimeZone("Asia/Tokyo"));
 		setSystemTimeZoneIdCacheTtl(0);
 		expect(systemTimeZoneIdentifier()).toEqual("Asia/Tokyo");
 	});
 
 	test("cache expiration", () => {
-		using _tz1 = modifyTimeZone("Europe/London");
+		using stack = new DisposableStack();
+		stack.use(modifyTimeZone("Europe/London"));
 		setSystemTimeZoneIdCacheTtl(1000);
 		expect(systemTimeZoneIdentifier()).toEqual("Europe/London");
-		using _tz2 = modifyTimeZone("Asia/Tokyo");
+		stack.use(modifyTimeZone("Asia/Tokyo"));
 		expect(systemTimeZoneIdentifier()).toEqual("Europe/London");
 		vi.advanceTimersByTime(1001);
 		expect(systemTimeZoneIdentifier()).toEqual("Asia/Tokyo");
 	});
 
 	test("cache without expiration", () => {
-		using _tz1 = modifyTimeZone("Europe/London");
+		using stack = new DisposableStack();
+		stack.use(modifyTimeZone("Europe/London"));
 		setSystemTimeZoneIdCacheTtl(Infinity);
 		expect(systemTimeZoneIdentifier()).toEqual("Europe/London");
-		using _tz2 = modifyTimeZone("Asia/Tokyo");
+		stack.use(modifyTimeZone("Asia/Tokyo"));
 		vi.advanceTimersByTime(8.64e15);
 		expect(systemTimeZoneIdentifier()).toEqual("Europe/London");
 		setSystemTimeZoneIdCacheTtl(0);
