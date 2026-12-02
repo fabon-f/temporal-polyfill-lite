@@ -3,14 +3,15 @@ import { OriginalDateTimeFormat } from "./DateTimeFormat.ts";
 import { setSystemTimeZoneIdCacheTtl, systemTimeZoneIdentifier } from "./Now.ts";
 
 function modifyTimeZone(timeZoneId: string) {
-	const originalTimeZoneEnv = process.env["tz"];
-	process.env["TZ"] = timeZoneId;
+	const envKey = "TZ";
+	const originalTimeZoneEnv = process.env[envKey];
+	process.env[envKey] = timeZoneId;
 	return {
 		[Symbol.dispose]() {
 			if (originalTimeZoneEnv !== undefined) {
-				process.env["TZ"] = originalTimeZoneEnv;
+				process.env[envKey] = originalTimeZoneEnv;
 			} else {
-				delete process.env["TZ"];
+				delete process.env[envKey];
 			}
 		},
 	};
