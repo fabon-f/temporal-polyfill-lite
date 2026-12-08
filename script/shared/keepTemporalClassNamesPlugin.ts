@@ -28,10 +28,7 @@ export function keepTemporalClassNames(): Plugin {
 				if (!code.includes("class")) {
 					return null;
 				}
-				const s = meta.magicString;
-				if (s === undefined) {
-					throw new Error("You have to enable native magic-string");
-				}
+				const s = meta.magicString!;
 
 				for (const node of this.parse(code).body) {
 					const stmt = node.type === "ExportNamedDeclaration" ? node.declaration : node;
@@ -62,7 +59,7 @@ export function keepTemporalClassNames(): Plugin {
 					return null;
 				}
 				return {
-					code: s.toString(),
+					code: s,
 				};
 			},
 		},
