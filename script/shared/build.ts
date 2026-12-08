@@ -113,9 +113,6 @@ export async function build() {
 	await using bundle1 = await rolldown({
 		input: ["src/index.ts", "src/global.ts", "src/shim.ts"],
 		plugins: [...input, unpluginIsolatedDecl(declarationPluginOptions)],
-		experimental: {
-			nativeMagicString: true,
-		},
 	});
 	await bundle1.write({
 		dir: "dist",
@@ -127,9 +124,6 @@ export async function build() {
 		plugins: [...input, unpluginIsolatedDecl(declarationPluginOptions)],
 		resolve: {
 			conditionNames: ["nonIsoCalendars"],
-		},
-		experimental: {
-			nativeMagicString: true,
 		},
 	});
 	await bundle2.write({
