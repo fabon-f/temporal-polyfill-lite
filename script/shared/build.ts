@@ -72,6 +72,7 @@ function plugins({ assertion }: Options) {
 async function createTemporaryFile(path: string, content: string) {
 	await writeFile(path, content);
 	return {
+		path,
 		async [Symbol.asyncDispose]() {
 			await rm(path, { force: true });
 		},
@@ -87,18 +88,12 @@ export async function bundle(
 	const moduleEntry =
 		mode === "basic" ? "temporal-polyfill-lite" : "temporal-polyfill-lite/calendars-full";
 	const code = options.overwriteGlobal
-		? `
-import { install } from "${moduleEntry}/shim";
-install(true);
-`
-		: `
-import "${moduleEntry}/global"
-`;
-	const path = "tmp.js";
-	await using _file = await createTemporaryFile(path, code);
+		? `import { install } from "${moduleEntry}/shim"; install(true);`
+		: `import "${moduleEntry}/global"`;
+	await using temporaryFile = await createTemporaryFile("tmp.js", code);
 
 	await using bundle = await rolldown({
-		input: path,
+		input: temporaryFile.path,
 	});
 	const result = await bundle.generate({
 		format: "iife",

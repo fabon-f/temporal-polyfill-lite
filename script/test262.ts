@@ -1,4 +1,5 @@
 import { mkdir, rm, writeFile } from "node:fs/promises";
+import path from "node:path";
 import { parseArgs } from "node:util";
 import runTest262 from "@js-temporal/temporal-test262-runner";
 import { bundle } from "./shared/build.ts";
@@ -34,7 +35,7 @@ function expectedFailureFiles(mode: "basic" | "full") {
 			files.push("ecma402-node-gte26.txt");
 		}
 	}
-	return files.map((file) => `tests/expectedFailures/${file}`);
+	return files.map((file) => path.join("tests/expectedFailures", file));
 }
 
 const { values, positionals: files } = parseArgs({
