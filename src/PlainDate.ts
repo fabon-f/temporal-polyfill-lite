@@ -202,10 +202,10 @@ export function addDaysToIsoDate(isoDate: IsoDateRecord, days: number): IsoDateR
 
 /** `PadISOYear` */
 export function padIsoYear(year: number): string {
-	if (isWithin(year, 0, 9999)) {
-		return toZeroPaddedDecimalString(year, 4);
-	}
-	return `${year < 0 ? "-" : "+"}${toZeroPaddedDecimalString(Math.abs(year), 6)}`;
+	return `${year < 0 ? "-" : "+"}${toZeroPaddedDecimalString(Math.abs(year), 6)}`.replace(
+		"+00",
+		"",
+	);
 }
 
 /** `TemporalDateToString` */

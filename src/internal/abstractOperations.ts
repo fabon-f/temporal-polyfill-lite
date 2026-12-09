@@ -19,7 +19,7 @@ import {
 } from "../PlainDateTime.ts";
 import { isPlainMonthDay } from "../PlainMonthDay.ts";
 import { balanceTime, isPlainTime, type TimeRecord } from "../PlainTime.ts";
-import { balanceIsoYearMonth, isPlainYearMonth } from "../PlainYearMonth.ts";
+import { isPlainYearMonth } from "../PlainYearMonth.ts";
 import {
 	createTemporalZonedDateTime,
 	getInternalSlotOrThrowForZonedDateTime,
@@ -144,16 +144,12 @@ import { mapUnlessUndefined, throwRangeError, throwTypeError } from "./utils.ts"
 
 /** `ISODateToEpochDays` (`month` is 0-indexed) */
 export function isoDateToEpochDays(year: number, month: number, day: number): number {
-	const balancedYearMonth = balanceIsoYearMonth(year, month + 1);
-
 	// Gregorian calendar has 400 years cycle (146097 days).
 	// In order to avoid `Date.UTC` quirks on 1 or 2 digit years
 	// and handle extreme dates not supported by `Date`.
 	return (
-		Date.UTC((balancedYearMonth.$year % 400) - 400, balancedYearMonth.$month - 1, 0) /
-			millisecondsPerDay +
-		(divTrunc(balancedYearMonth.$year, 400) + 1) * daysPer400Years +
-		day
+		Date.UTC((year % 400) - 400, month, day) / millisecondsPerDay +
+		(divTrunc(year, 400) + 1) * daysPer400Years
 	);
 }
 

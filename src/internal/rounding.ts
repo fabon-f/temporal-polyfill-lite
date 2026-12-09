@@ -1,5 +1,7 @@
+import { modFloor } from "./math.ts";
+
 function isIntegerAndHalf(num: number): boolean {
-	return Math.abs(num) % 1 === 0.5;
+	return modFloor(num, 1) === 0.5;
 }
 
 export function roundExpand(num: number): number {
