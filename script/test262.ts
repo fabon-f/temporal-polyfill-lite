@@ -30,6 +30,9 @@ function expectedFailureFiles(mode: "basic" | "full") {
 		if (major < 26) {
 			files.push("ecma402-node-lt26.txt");
 		}
+		if (major >= 26) {
+			files.push("ecma402-node-gte26.txt");
+		}
 	}
 	return files.map((file) => `tests/expectedFailures/${file}`);
 }

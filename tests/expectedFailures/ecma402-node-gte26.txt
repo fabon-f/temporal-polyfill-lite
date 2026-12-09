@@ -1,0 +1,4 @@
+# time zone canonicalization bug in V8: https://issuetracker.google.com/issues/594760142
+intl402/Temporal/ZonedDateTime/prototype/equals/equal-time-zones-matching-offsets.js
+intl402/Temporal/ZonedDateTime/prototype/since/equal-time-zones-matching-durations.js
+intl402/Temporal/ZonedDateTime/prototype/until/equal-time-zones-matching-durations.js
