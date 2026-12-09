@@ -4,8 +4,8 @@ import {
 	applySignToDurationSlot,
 	combineDateAndTimeDuration,
 	createTemporalDuration,
-	createTemporalDurationSlot,
 	Duration,
+	emptyDurationSlot,
 	roundRelativeDuration,
 	temporalDurationFromInternal,
 	toInternalDurationRecord,
@@ -190,7 +190,7 @@ function differenceTemporalPlainYearMonth(
 		Unit.Year,
 	);
 	if (!compareIsoDate(yearMonth.$isoDate, otherSlot.$isoDate)) {
-		return createTemporalDuration(createTemporalDurationSlot([0, 0, 0, 0, 0, 0, 0, 0, 0, 0]));
+		return createTemporalDuration(emptyDurationSlot);
 	}
 	const thisDate = calendarDateFromFields(
 		yearMonth.$calendar,

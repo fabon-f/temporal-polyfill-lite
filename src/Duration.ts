@@ -166,6 +166,8 @@ export type DurationSlot = DurationTuple & { [internalSlotBrand]: unknown };
 
 const slots = new WeakMap<any, DurationSlot>();
 
+export const emptyDurationSlot = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] as DurationSlot;
+
 /** `ZeroDateDuration` */
 export function zeroDateDuration(): DateDurationRecord {
 	return createDateDurationRecord(0, 0, 0, 0);

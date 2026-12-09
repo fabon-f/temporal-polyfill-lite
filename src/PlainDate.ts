@@ -3,8 +3,8 @@ import {
 	applySignToDurationSlot,
 	combineDateAndTimeDuration,
 	createTemporalDuration,
-	createTemporalDurationSlot,
 	Duration,
+	emptyDurationSlot,
 	roundRelativeDuration,
 	temporalDurationFromInternal,
 	toDateDurationRecordWithoutTime,
@@ -243,7 +243,7 @@ function differenceTemporalPlainDate(
 		Unit.Day,
 	);
 	if (!compareIsoDate(temporalDate.$isoDate, otherSlot.$isoDate)) {
-		return createTemporalDuration(createTemporalDurationSlot([0, 0, 0, 0, 0, 0, 0, 0, 0, 0]));
+		return createTemporalDuration(emptyDurationSlot);
 	}
 	let duration = combineDateAndTimeDuration(
 		calendarDateUntil(

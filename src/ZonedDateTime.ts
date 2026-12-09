@@ -3,9 +3,9 @@ import {
 	applySignToDurationSlot,
 	combineDateAndTimeDuration,
 	createTemporalDuration,
-	createTemporalDurationSlot,
 	dateDurationSign,
 	Duration,
+	emptyDurationSlot,
 	roundRelativeDuration,
 	temporalDurationFromInternal,
 	timeDurationFromEpochNanosecondsDifference,
@@ -590,7 +590,7 @@ function differenceTemporalZonedDateTime(
 		throwRangeError(timeZoneMismatch);
 	}
 	if (!compareEpochNanoseconds(zonedDateTime.$epochNanoseconds, otherSlot.$epochNanoseconds)) {
-		return createTemporalDuration(createTemporalDurationSlot([0, 0, 0, 0, 0, 0, 0, 0, 0, 0]));
+		return createTemporalDuration(emptyDurationSlot);
 	}
 	return createTemporalDuration(
 		applySignToDurationSlot(

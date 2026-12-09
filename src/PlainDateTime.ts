@@ -5,8 +5,8 @@ import {
 	applySignToDurationSlot,
 	combineDateAndTimeDuration,
 	createTemporalDuration,
-	createTemporalDurationSlot,
 	Duration,
+	emptyDurationSlot,
 	roundRelativeDuration,
 	temporalDurationFromInternal,
 	timeDurationSign,
@@ -407,7 +407,7 @@ function differenceTemporalPlainDateTime(
 		Unit.Day,
 	);
 	if (!compareIsoDateTime(dateTime.$isoDateTime, otherSlot.$isoDateTime)) {
-		return createTemporalDuration(createTemporalDurationSlot([0, 0, 0, 0, 0, 0, 0, 0, 0, 0]));
+		return createTemporalDuration(emptyDurationSlot);
 	}
 	return createTemporalDuration(
 		applySignToDurationSlot(
