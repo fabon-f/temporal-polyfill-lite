@@ -421,6 +421,7 @@ intl402/Temporal/PlainDate/prototype/with/wrapping-at-end-of-month-coptic.js
 intl402/Temporal/PlainDate/prototype/with/wrapping-at-end-of-month-ethioaa.js
 intl402/Temporal/PlainDate/prototype/with/wrapping-at-end-of-month-ethiopic.js
 intl402/Temporal/PlainDate/prototype/with/wrapping-at-end-of-month-japanese.js
+intl402/Temporal/PlainDate/prototype/withCalendar/calendar-instant-string.js
 intl402/Temporal/PlainDate/prototype/withCalendar/calendar-time-string.js
 intl402/Temporal/PlainDate/prototype/withCalendar/canonicalize-calendar.js
 intl402/Temporal/PlainDate/prototype/withCalendar/extreme-dates.js
@@ -821,6 +822,7 @@ intl402/Temporal/PlainDateTime/prototype/with/wrapping-at-end-of-month-coptic.js
 intl402/Temporal/PlainDateTime/prototype/with/wrapping-at-end-of-month-ethioaa.js
 intl402/Temporal/PlainDateTime/prototype/with/wrapping-at-end-of-month-ethiopic.js
 intl402/Temporal/PlainDateTime/prototype/with/wrapping-at-end-of-month-japanese.js
+intl402/Temporal/PlainDateTime/prototype/withCalendar/calendar-instant-string.js
 intl402/Temporal/PlainDateTime/prototype/withCalendar/calendar-time-string.js
 intl402/Temporal/PlainDateTime/prototype/withCalendar/canonicalize-calendar.js
 intl402/Temporal/PlainDateTime/prototype/withCalendar/extreme-dates.js
@@ -1528,6 +1530,7 @@ intl402/Temporal/ZonedDateTime/prototype/with/wrapping-at-end-of-month-ethiopic.
 intl402/Temporal/ZonedDateTime/prototype/with/wrapping-at-end-of-month-japanese.js
 intl402/Temporal/ZonedDateTime/prototype/withCalendar/basic.js
 intl402/Temporal/ZonedDateTime/prototype/withCalendar/calendar-case-insensitive.js
+intl402/Temporal/ZonedDateTime/prototype/withCalendar/calendar-instant-string.js
 intl402/Temporal/ZonedDateTime/prototype/withCalendar/calendar-time-string.js
 intl402/Temporal/ZonedDateTime/prototype/withCalendar/canonicalize-calendar.js
 intl402/Temporal/ZonedDateTime/prototype/withCalendar/extreme-dates.js
