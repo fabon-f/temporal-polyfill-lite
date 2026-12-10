@@ -7,6 +7,15 @@ describe("toPrimitive", () => {
 		expect(toPrimitive({ [Symbol.toPrimitive]: undefined })).toEqual("[object Object]");
 	});
 
+	test("when Symbol.toPrimitive property is not a function", () => {
+		expect(() => {
+			toPrimitive({ [Symbol.toPrimitive]: 0 });
+		}).toThrow(TypeError);
+		expect(() => {
+			toPrimitive({ [Symbol.toPrimitive]: {} });
+		}).toThrow(TypeError);
+	});
+
 	test("Symbol.toPrimitive calls", () => {
 		const fn = vi.fn<() => any>().mockReturnValue(0);
 		const obj = { [Symbol.toPrimitive]: fn };
