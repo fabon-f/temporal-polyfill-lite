@@ -387,11 +387,6 @@ export function formatCalendarAnnotation(
 	return `[${showCalendar === showCalendarName.$critical ? "!" : ""}u-ca=${id}]`;
 }
 
-/** `CalendarEquals` */
-export function calendarEquals(one: SupportedCalendars, two: SupportedCalendars): boolean {
-	return one === two;
-}
-
 /** `ISODaysInMonth` */
 export function isoDaysInMonth(year: number, month: number): number {
 	// Gregorian calendar has 400 years cycle

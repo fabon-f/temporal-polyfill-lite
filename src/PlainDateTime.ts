@@ -42,7 +42,6 @@ import {
 	calendarDateAdd,
 	calendarDateFromFields,
 	calendarDateUntil,
-	calendarEquals,
 	calendarFieldKeys,
 	calendarIsoToDate,
 	calendarMergeFields,
@@ -395,7 +394,7 @@ function differenceTemporalPlainDateTime(
 	options: unknown,
 ): Duration {
 	const otherSlot = getInternalSlotOrThrowForPlainDateTime(toTemporalDateTime(other));
-	if (!calendarEquals(dateTime.$calendar, otherSlot.$calendar)) {
+	if (dateTime.$calendar !== otherSlot.$calendar) {
 		throwRangeError(calendarMismatch);
 	}
 	const settings = getDifferenceSettings(
@@ -683,7 +682,7 @@ export class PlainDateTime {
 		const otherSlot = getInternalSlotOrThrowForPlainDateTime(toTemporalDateTime(other));
 		return (
 			!compareIsoDateTime(slot.$isoDateTime, otherSlot.$isoDateTime) &&
-			calendarEquals(slot.$calendar, otherSlot.$calendar)
+			slot.$calendar === otherSlot.$calendar
 		);
 	}
 	toString(options: unknown = undefined) {

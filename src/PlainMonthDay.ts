@@ -8,7 +8,6 @@ import {
 import { assertNotUndefined } from "./internal/assertion.ts";
 import {
 	calendarDateFromFields,
-	calendarEquals,
 	calendarFieldKeys,
 	calendarIsoToDate,
 	calendarMergeFields,
@@ -196,8 +195,7 @@ export class PlainMonthDay {
 		const slot = getInternalSlotOrThrowForPlainMonthDay(this);
 		const otherSlot = getInternalSlotOrThrowForPlainMonthDay(toTemporalMonthDay(other));
 		return (
-			!compareIsoDate(slot.$isoDate, otherSlot.$isoDate) &&
-			calendarEquals(slot.$calendar, otherSlot.$calendar)
+			!compareIsoDate(slot.$isoDate, otherSlot.$isoDate) && slot.$calendar === otherSlot.$calendar
 		);
 	}
 	toString(options: unknown = undefined) {

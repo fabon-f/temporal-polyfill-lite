@@ -54,7 +54,6 @@ import { assert, assertNotUndefined } from "./internal/assertion.ts";
 import {
 	calendarDateAdd,
 	calendarDateUntil,
-	calendarEquals,
 	calendarFieldKeys,
 	calendarIsoToDate,
 	calendarMergeFields,
@@ -455,7 +454,7 @@ function differenceZonedDateTime(
 			timeDurationFromEpochNanosecondsDifference(slot2.$epochNanoseconds, slot1.$epochNanoseconds),
 		);
 	}
-	assert(calendarEquals(slot1.$calendar, slot2.$calendar));
+	assert(slot1.$calendar === slot2.$calendar);
 	let timeDuration = differenceTime(startDateTime.$time, endDateTime.$time);
 	let intermediateDateTime: IsoDateTimeRecord | undefined;
 	for (
@@ -557,7 +556,7 @@ function differenceTemporalZonedDateTime(
 	options: unknown,
 ): Duration {
 	const otherSlot = toTemporalZonedDateTime(other);
-	if (!calendarEquals(zonedDateTime.$calendar, otherSlot.$calendar)) {
+	if (zonedDateTime.$calendar !== otherSlot.$calendar) {
 		throwRangeError(calendarMismatch);
 	}
 	const settings = getDifferenceSettings(
@@ -995,7 +994,7 @@ export class ZonedDateTime {
 		return (
 			!compareEpochNanoseconds(slot.$epochNanoseconds, otherSlot.$epochNanoseconds) &&
 			timeZoneEquals(slot.$timeZone, otherSlot.$timeZone) &&
-			calendarEquals(slot.$calendar, otherSlot.$calendar)
+			slot.$calendar === otherSlot.$calendar
 		);
 	}
 	toString(options: unknown = undefined) {
@@ -1028,7 +1027,7 @@ export class ZonedDateTime {
 		const dtfSlot = createDateTimeFormat(locales, options, DATETIME, slot.$timeZone);
 		if (
 			slot.$calendar !== "iso8601" &&
-			!calendarEquals(slot.$calendar, dtfSlot.$originalOptions.calendar as SupportedCalendars)
+			slot.$calendar !== (dtfSlot.$originalOptions.calendar as SupportedCalendars)
 		) {
 			throwRangeError(calendarMismatch);
 		}

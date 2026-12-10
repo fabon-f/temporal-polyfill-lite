@@ -24,7 +24,6 @@ import {
 	calendarDateAdd,
 	calendarDateFromFields,
 	calendarDateUntil,
-	calendarEquals,
 	calendarFieldKeys,
 	calendarIsoToDate,
 	calendarMergeFields,
@@ -178,7 +177,7 @@ function differenceTemporalPlainYearMonth(
 	options: unknown,
 ): Duration {
 	const otherSlot = getInternalSlotOrThrowForPlainYearMonth(toTemporalYearMonth(other));
-	if (!calendarEquals(yearMonth.$calendar, otherSlot.$calendar)) {
+	if (yearMonth.$calendar !== otherSlot.$calendar) {
 		throwRangeError(calendarMismatch);
 	}
 	const settings = getDifferenceSettings(
