@@ -1,6 +1,7 @@
 import { epochDaysToIsoDate } from "../abstractOperations.ts";
 import { createMonthCode, isoDayOfWeek, type CalendarDateRecord } from "../calendars.ts";
 import { divFloor, modFloor } from "../math.ts";
+import { createNullPrototypeObject } from "../object.ts";
 
 function epoch(calendar: "coptic" | "ethioaa" | "ethiopic") {
 	// [0001, M01, 01] -> 1th day
@@ -40,7 +41,7 @@ export function epochDaysToDate(
 		$day: modFloor(dayOfYear - 1, 30) + 1,
 		$dayOfWeek: isoDayOfWeek(epochDaysToIsoDate(epochDays)),
 		$dayOfYear: dayOfYear,
-		$weekOfYear: { $week: undefined, $year: undefined },
+		$weekOfYear: createNullPrototypeObject(),
 		$daysInWeek: 7,
 		$daysInMonth: daysInMonth(arithmeticYear, month),
 		$daysInYear: mathematicalInLeapYear(arithmeticYear) + 365,

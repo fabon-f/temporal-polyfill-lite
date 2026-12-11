@@ -5,6 +5,7 @@ import {
 } from "../abstractOperations.ts";
 import { createMonthCode, isoDayOfWeek, type CalendarDateRecord } from "../calendars.ts";
 import { clamp } from "../math.ts";
+import { createNullPrototypeObject } from "../object.ts";
 
 function mathematicalInLeapYear(arithmeticYear: number) {
 	return mathematicalInLeapYearIso(arithmeticYear + 78);
@@ -48,7 +49,7 @@ export function epochDaysToDate(epochDays: number): CalendarDateRecord {
 		$day: epochDays - calendarIntegersToEpochDays(arithmeticYear, month, 1) + 1,
 		$dayOfWeek: isoDayOfWeek(epochDaysToIsoDate(epochDays)),
 		$dayOfYear: epochDays - firstDayOfYear(arithmeticYear) + 1,
-		$weekOfYear: { $week: undefined, $year: undefined },
+		$weekOfYear: createNullPrototypeObject(),
 		$daysInWeek: 7,
 		$daysInMonth: daysInMonth(arithmeticYear, month),
 		$daysInYear: 365 + mathematicalInLeapYear(arithmeticYear),

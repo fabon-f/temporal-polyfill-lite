@@ -9,6 +9,7 @@ import {
 import { overflowReject, type Overflow } from "../enum.ts";
 import { invalidDateTime } from "../errorMessages.ts";
 import { clamp, isWithin, modFloor, sign } from "../math.ts";
+import { createNullPrototypeObject } from "../object.ts";
 import { throwRangeError } from "../utils.ts";
 import {
 	extractYearMonthDayForEastAsianLunisolarCalendar,
@@ -151,7 +152,7 @@ export function epochDaysToDate(
 		get $dayOfYear() {
 			return epochDays - getNewYear(calendar, yearMonthDay(calendar, epochDays).$year) + 1;
 		},
-		$weekOfYear: { $week: undefined, $year: undefined },
+		$weekOfYear: createNullPrototypeObject(),
 		$daysInWeek: 7,
 		get $daysInMonth() {
 			const date = yearMonthDay(calendar, epochDays);

@@ -2,6 +2,7 @@ import { epochDaysToIsoDate, isoDateToEpochDays } from "../abstractOperations.ts
 import { createLruCache } from "../cacheMap.ts";
 import { createMonthCode, isoDayOfWeek, type CalendarDateRecord } from "../calendars.ts";
 import { clamp, divFloor, isWithin } from "../math.ts";
+import { createNullPrototypeObject } from "../object.ts";
 import { extractYearMonthDay } from "./dateTimeFormatter.ts";
 
 const newYearCache = createLruCache<number, number>(1000);
@@ -94,7 +95,7 @@ export function epochDaysToDate(epochDays: number): CalendarDateRecord {
 		get $dayOfYear() {
 			return getDate(epochDays).$dayOfYear;
 		},
-		$weekOfYear: { $week: undefined, $year: undefined },
+		$weekOfYear: createNullPrototypeObject(),
 		$daysInWeek: 7,
 		get $daysInMonth() {
 			const date = getDate(epochDays);

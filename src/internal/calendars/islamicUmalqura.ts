@@ -3,6 +3,7 @@ import { epochDaysToIsoDate } from "../abstractOperations.ts";
 import { createLruCache } from "../cacheMap.ts";
 import { createMonthCode, isoDayOfWeek, type CalendarDateRecord } from "../calendars.ts";
 import { clamp, isWithin } from "../math.ts";
+import { createNullPrototypeObject } from "../object.ts";
 import { extractYearMonthDay, type YearMonthDayNumber } from "./dateTimeFormatter.ts";
 import {
 	calendarIntegersToEpochDays as calendarIntegersToEpochDaysIslamicTabular,
@@ -70,7 +71,7 @@ export function epochDaysToDate(epochDays: number): CalendarDateRecord {
 		get $dayOfYear() {
 			return epochDays - getFirstDayOfMonth(getYearMonthDay(epochDays).$year, 1) + 1;
 		},
-		$weekOfYear: { $week: undefined, $year: undefined },
+		$weekOfYear: createNullPrototypeObject(),
 		$daysInWeek: 7,
 		get $daysInMonth() {
 			const date = getYearMonthDay(epochDays);

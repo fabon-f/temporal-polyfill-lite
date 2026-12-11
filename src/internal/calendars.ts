@@ -84,8 +84,8 @@ export type YearWeekRecord =
 			$week: number;
 	  }
 	| {
-			$year: undefined;
-			$week: undefined;
+			$year?: undefined;
+			$week?: undefined;
 	  };
 
 export interface CalendarDateRecord {
@@ -409,22 +409,22 @@ function isoWeeksInYear(year: number): number {
 export function isoWeekOfYear(isoDate: IsoDateRecord): YearWeekRecord {
 	const year = isoDate.$year;
 	const weekNumber = divFloor(isoDayOfYear(isoDate) + 10 - isoDayOfWeek(isoDate), 7);
-	if (weekNumber < 1) {
-		// last week of the previous year
-		return {
-			$year: year - 1,
-			$week: isoWeeksInYear(year - 1),
-		};
-	}
 	if (weekNumber > isoWeeksInYear(year)) {
 		return {
 			$year: year + 1,
 			$week: 1,
 		};
 	}
+	if (weekNumber) {
+		return {
+			$year: year,
+			$week: weekNumber,
+		};
+	}
+	// last week of the previous year
 	return {
-		$year: year,
-		$week: weekNumber,
+		$year: year - 1,
+		$week: isoWeeksInYear(year - 1),
 	};
 }
 

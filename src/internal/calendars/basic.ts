@@ -12,6 +12,7 @@ import {
 } from "../calendars.ts";
 import { type Overflow } from "../enum.ts";
 import { calendarNotSupported, invalidEra } from "../errorMessages.ts";
+import { createNullPrototypeObject } from "../object.ts";
 import { asciiLowerCase } from "../string.ts";
 import { Unit } from "../unit.ts";
 import { throwRangeError } from "../utils.ts";
@@ -67,10 +68,7 @@ export function nonIsoCalendarIsoToDate(
 		$era: isoDate.$year > 0 ? "ce" : "bce",
 		$eraYear: isoDate.$year > 0 ? isoDate.$year : 1 - isoDate.$year,
 		...isoCalendarIsoToDate(isoDate),
-		$weekOfYear: {
-			$year: undefined,
-			$week: undefined,
-		},
+		$weekOfYear: createNullPrototypeObject(),
 	};
 }
 

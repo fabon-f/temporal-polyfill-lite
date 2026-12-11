@@ -6,6 +6,7 @@ import {
 	type MonthCode,
 } from "../calendars.ts";
 import { divFloor, modFloor } from "../math.ts";
+import { createNullPrototypeObject } from "../object.ts";
 
 export function isLeapYear(arithmeticYear: number) {
 	// https://judaism.stackexchange.com/questions/6376/how-do-i-know-if-its-a-hebrew-leap-year/6377#6377
@@ -87,7 +88,7 @@ export function epochDaysToDate(epochDays: number): CalendarDateRecord {
 		$day: epochDays - calendarIntegersToEpochDays(arithmeticYear, month, 1) + 1,
 		$dayOfWeek: isoDayOfWeek(isoDate),
 		$dayOfYear: epochDays - calendarIntegersToEpochDays(arithmeticYear, 1, 1) + 1,
-		$weekOfYear: { $week: undefined, $year: undefined },
+		$weekOfYear: createNullPrototypeObject(),
 		$daysInWeek: 7,
 		$daysInMonth: daysInMonth(arithmeticYear, month),
 		$daysInYear:

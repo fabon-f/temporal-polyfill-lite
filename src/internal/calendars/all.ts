@@ -396,10 +396,7 @@ export function nonIsoCalendarIsoToDate(
 	const epochDays = isoDateRecordToEpochDays(isoDate);
 	const isoCalendarDate = {
 		...isoCalendarIsoToDate(isoDate),
-		$weekOfYear: {
-			$year: undefined,
-			$week: undefined,
-		},
+		$weekOfYear: createNullPrototypeObject(),
 	};
 	if (calendar === "japanese") {
 		const era =

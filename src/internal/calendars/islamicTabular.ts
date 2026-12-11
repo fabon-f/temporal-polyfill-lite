@@ -1,6 +1,7 @@
 import { epochDaysToIsoDate } from "../abstractOperations.ts";
 import { createMonthCode, isoDayOfWeek, type CalendarDateRecord } from "../calendars.ts";
 import { divFloor, modFloor } from "../math.ts";
+import { createNullPrototypeObject } from "../object.ts";
 
 function epoch(calendar: "islamic-civil" | "islamic-tbla") {
 	return +(calendar === "islamic-civil") - 492149;
@@ -46,7 +47,7 @@ export function epochDaysToDate(
 		$day: epochDays - calendarIntegersToEpochDays(calendar, year, month, 1) + 1,
 		$dayOfWeek: isoDayOfWeek(epochDaysToIsoDate(epochDays)),
 		$dayOfYear: epochDays - calendarIntegersToEpochDays(calendar, year, 1, 1) + 1,
-		$weekOfYear: { $week: undefined, $year: undefined },
+		$weekOfYear: createNullPrototypeObject(),
 		$daysInWeek: 7,
 		$daysInMonth: daysInMonth(year, month),
 		$daysInYear: +isLeapYear(year) + 354,
