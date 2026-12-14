@@ -184,7 +184,6 @@ function parseChineseLunisolarMonth(monthString: string): MonthCode {
 	return [monthNumber, leap];
 }
 function parseChineseDayNumber(dayString: string): number {
-	dayString = dayString.replace(/^二十./u, "廿");
 	const days: Record<string, number> = {
 		初一: 1,
 		初二: 2,
@@ -217,7 +216,7 @@ function parseChineseDayNumber(dayString: string): number {
 		廿九: 29,
 		三十: 30,
 	};
-	const day = days[dayString];
+	const day = days[dayString.replace(/^二十./u, "廿")];
 	if (day === undefined) {
 		throw new Error(`Invalid Chinese lunisolar day: ${dayString}`);
 	}
