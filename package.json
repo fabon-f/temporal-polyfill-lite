@@ -37,16 +37,16 @@
 	},
 	"devDependencies": {
 		"@js-temporal/temporal-test262-runner": "github:js-temporal/temporal-test262-runner#main",
-		"@rollup/plugin-strip": "^3.0.4",
+		"@rollup/plugin-strip": "^3.1.0",
 		"@rollup/plugin-terser": "^1.1.0",
 		"@tsconfig/strictest": "^2.0.9",
-		"@types/node": "^26.6.11",
+		"@types/node": "^26.6.12",
 		"clean-pkg-json": "^2.1.0",
 		"icu": "^2.4.0",
-		"oxfmt": "0.82.0",
-		"oxlint": "^1.97.0",
+		"oxfmt": "0.83.0",
+		"oxlint": "^1.98.0",
 		"rolldown": "1.4.0",
-		"tsrs": "7.1.0-rc.2",
+		"tsrs": "7.1.0-rc.4",
 		"typescript": "7.0.2",
 		"tzdata": "^1.0.54",
 		"unplugin-isolated-decl": "^0.17.1",
@@ -66,5 +66,5 @@
 			"default": "./src/internal/calendars/basic.ts"
 		}
 	},
-	"packageManager": "pnpm@12.28.0"
+	"packageManager": "pnpm@12.29.0"
 }
