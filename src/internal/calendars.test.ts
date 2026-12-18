@@ -1,3 +1,4 @@
+import { IsoDate } from "icu";
 import { expect, test } from "vitest";
 import { createIsoDateRecord } from "../PlainDate.ts";
 import { isoDayOfWeek, isoDayOfYear, isoDaysInMonth, isoWeekOfYear } from "./calendars.ts";
@@ -93,6 +94,23 @@ test("isoWeekOfYear", () => {
 	expect(isoWeekOfYear(createIsoDateRecord(275760, 9, 13))).toEqual(
 		createYearWeekRecord(275760, 37),
 	);
+});
+
+test("isoWeekOfYear should match to ICU4X", () => {
+	// Gregorian calendar has 400 years cycle
+	for (let year = 1800; year <= 2200; year++) {
+		for (let month = 1; month <= 12; month++) {
+			const daysInMonth = isoDaysInMonth(year, month);
+			for (let day = 1; day <= daysInMonth; day++) {
+				const weekYearInfo = isoWeekOfYear(createIsoDateRecord(year, month, day));
+				const weekYearInfoByIcu4X = new IsoDate(year, month, day).weekOfYear();
+				expect(weekYearInfo).toEqual({
+					$year: weekYearInfoByIcu4X.isoYear,
+					$week: weekYearInfoByIcu4X.weekNumber,
+				});
+			}
+		}
+	}
 });
 
 test("isoDayOfYear", () => {
