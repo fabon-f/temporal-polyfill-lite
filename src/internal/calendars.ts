@@ -396,13 +396,9 @@ export function isoDaysInMonth(year: number, month: number): number {
 
 function isoWeeksInYear(year: number): number {
 	// patterns when the year has 53 ISO weeks:
-	// * 01-01: Thursday, 12-31: Thursday (normal year)
-	// * 01-01: Thursday, 12-31: Friday (leap year)
-	// * 01-01: Wednesday, 12-31: Thursday (leap year)
-	return isoDayOfWeek(createIsoDateRecord(year, 1, 1)) === 4 ||
-		isoDayOfWeek(createIsoDateRecord(year, 12, 31)) === 4
-		? 53
-		: 52;
+	// * 01-04: Sunday, leap or normal year
+	// * 01-04: Saturday, leap year
+	return isoDayOfWeek(createIsoDateRecord(year, 1, 4)) + mathematicalInLeapYear(year) > 6 ? 53 : 52;
 }
 
 /** `ISOWeekOfYear` */

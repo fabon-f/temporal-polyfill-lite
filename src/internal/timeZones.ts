@@ -243,19 +243,16 @@ export function normalizeIanaTimeZoneId(id: string): string {
 	});
 }
 
-function rejectNonIanaTimeZoneId(id: string) {
-	if (/^(?![cemw]et|[emh]st|prc|ro[ck]|uct|utc|gmt)...$|systemv|^u.*w$|^c.*-/i.test(id)) {
-		throwRangeError(invalidTimeZone(id));
-	}
-}
-
 /** `GetAvailableNamedTimeZoneIdentifier` + throwing `RangeError` */
 export function getAvailableNamedTimeZoneIdentifier(
 	timeZone: string,
 ): AvailableNamedTimeZoneIdentifier {
 	assert(!isOffsetTimeZoneIdentifier(timeZone));
 	timeZone = normalizeIanaTimeZoneId(timeZone);
-	rejectNonIanaTimeZoneId(timeZone);
+	// reject non-IANA time zone IDs which some engines accept in `Intl.DateTimeFormat`
+	if (/^(?![cemw]et|[emh]st|prc|ro[ck]|uct|utc|gmt)...$|systemv|^u.*w$|^c.*-/i.test(timeZone)) {
+		throwRangeError(invalidTimeZone(timeZone));
+	}
 	getFormatterForTimeZone(timeZone);
 	return timeZone as AvailableNamedTimeZoneIdentifier;
 }
