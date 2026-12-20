@@ -23,8 +23,10 @@ test("normalize", () => {
 	expect(normalize(1, -nanosecondsPerDay + 1)).toEqual([0, 1]);
 	expect(normalize(-1, +nanosecondsPerDay - 1)).toEqual([0, -1]);
 
-	const daysList = [1, 0, -1];
-	const nanosecondsList = [2, 1.5, 1, 0.5, 0, -0.5, -1, -1.5 - 2].map((n) => n * nanosecondsPerDay);
+	const daysList = [1, 0, -0, -1];
+	const nanosecondsList = [2, 1.5, 1, 0.5, 0, -0, -0.5, -1, -1.5 - 2].map(
+		(n) => n * nanosecondsPerDay,
+	);
 	for (const d of daysList) {
 		for (const n of nanosecondsList) {
 			expect(normalize(d, n)).toEqual(fromNanosecondsBigInt(daysToNanoseconds(d) + BigInt(n)));

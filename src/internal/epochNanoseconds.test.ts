@@ -46,13 +46,17 @@ test("convertEpochNanosecondsToBigInt", () => {
 });
 
 test("normalizeEpochNanoseconds()", () => {
-	// use BigInt to avoid `-0` quirks in testing
-	const daysList = [2n, 1n, 0n, -1n, -2n];
-	const remainderNanosecondsList = [1.5, 1, 0.5, 0, -0.5, 1, 1.5].map(daysToNanoseconds);
+	const daysList = [2, 1, 0, -0, -1, -2];
+	const remainderNanosecondsList = [1.5, 1, 0.5, 0, -0, -0.5, 1, 1.5].map(
+		(n) => n * nanosecondsPerDay,
+	);
 	for (const days of daysList) {
 		for (const remainder of remainderNanosecondsList) {
-			const expected = createEpochNanosecondsFromBigInt(days * daysInNsBigInt + remainder);
-			expect(normalizeEpochNanoseconds(Number(days), Number(remainder))).toEqual(expected);
+			// use BigInt to avoid `-0` quirks
+			const expected = createEpochNanosecondsFromBigInt(
+				BigInt(days) * daysInNsBigInt + BigInt(remainder),
+			);
+			expect(normalizeEpochNanoseconds(days, remainder)).toEqual(expected);
 		}
 	}
 });
