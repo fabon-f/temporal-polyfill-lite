@@ -11,6 +11,7 @@ import {
 	normalizeIanaTimeZoneId,
 	type AvailableNamedTimeZoneIdentifier,
 	getAvailableNamedTimeZoneIdentifier,
+	formatUtcOffsetNanoseconds,
 } from "./timeZones.ts";
 
 const ianaTimeZoneIds = Object.keys(tzdata.zones).filter((timeZone) => timeZone !== "Factory");
@@ -242,4 +243,14 @@ describe("getTimeZoneTransition", () => {
 			),
 		).toBeNull();
 	});
+});
+
+test("formatUtcOffsetNanoseconds", () => {
+	expect(formatUtcOffsetNanoseconds(60 * 1e9)).toEqual("+00:01");
+	expect(formatUtcOffsetNanoseconds(3600 * 1e9)).toEqual("+01:00");
+	expect(formatUtcOffsetNanoseconds(-60 * 1e9)).toEqual("-00:01");
+	expect(formatUtcOffsetNanoseconds(-3600 * 1e9)).toEqual("-01:00");
+	expect(formatUtcOffsetNanoseconds(1e9)).toEqual("+00:00:01");
+	expect(formatUtcOffsetNanoseconds(0)).toEqual("+00:00");
+	expect(formatUtcOffsetNanoseconds(-0)).toEqual("+00:00");
 });
