@@ -21,7 +21,7 @@ export function sign(v: number): NumberSign {
 }
 
 export function compare(a: number, b: number): NumberSign {
-	return sign(a - b) as NumberSign;
+	return sign(a - b);
 }
 
 export function clamp(num: number, min: number, max: number): number {

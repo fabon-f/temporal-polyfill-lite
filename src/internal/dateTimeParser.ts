@@ -4,7 +4,7 @@ import { assert, assertNotUndefined } from "./assertion.ts";
 import { nanosecondsPerMinute } from "./constants.ts";
 import { toNumber } from "./ecmascript.ts";
 import { parseError } from "./errorMessages.ts";
-import { clamp } from "./math.ts";
+import { clamp, divFloor } from "./math.ts";
 import { asciiLowerCase } from "./string.ts";
 import { mapUnlessUndefined, throwRangeError } from "./utils.ts";
 
@@ -148,7 +148,7 @@ export function parseIsoDateTime(
 		}
 		const matchedGroups = result.groups;
 		assertNotUndefined(matchedGroups);
-		const fractionalSecond = (matchedGroups["g"] || "").padEnd(9, "0");
+		const nanoseconds = toNumber((matchedGroups["g"] || "").padEnd(9, "0"));
 
 		let calendar: string | undefined;
 		let calendarWasCritical = false;
@@ -179,16 +179,16 @@ export function parseIsoDateTime(
 			$year: mapUnlessUndefined(matchedGroups["a"] || matchedGroups["l"], toNumber),
 			$month: toNumber(matchedGroups["b"] || matchedGroups["m"] || 1),
 			$day: toNumber(matchedGroups["c"] || matchedGroups["n"] || 1),
-			$time: matchedGroups["d"]
-				? createTimeRecord(
-						toNumber(matchedGroups["d"] || 0),
-						toNumber(matchedGroups["e"] || 0),
-						clamp(toNumber(matchedGroups["f"] || 0), 0, 59),
-						toNumber(fractionalSecond.slice(0, 3)),
-						toNumber(fractionalSecond.slice(3, 6)),
-						toNumber(fractionalSecond.slice(6)),
-					)
-				: undefined,
+			$time: mapUnlessUndefined(matchedGroups["d"], (hourPart) =>
+				createTimeRecord(
+					toNumber(hourPart),
+					toNumber(matchedGroups["e"] || 0),
+					clamp(toNumber(matchedGroups["f"] || 0), 0, 59),
+					divFloor(nanoseconds, 1e6),
+					divFloor(nanoseconds % 1e6, 1e3),
+					nanoseconds % 1e3,
+				),
+			),
 			$timeZone: {
 				$z: !!matchedGroups["i"],
 				$offsetString: matchedGroups["h"],
@@ -233,13 +233,15 @@ export function parseDateTimeUtcOffset(offset: string): number {
 	}
 	assertNotUndefined(result[1]);
 	assertNotUndefined(result[2]);
+	// if `offset` comes from the UTC offset, the result will be used only where the appearance of `-0` is fine
+	// (`addNanosecondsToEpochSeconds`, `formatUtcOffsetNanoseconds`, or number comparisons).
+	// if `offset` comes from the time zone ID, the ID is always canonicalized (not `-00:00`) and thus the result should not be `-0`.
 	return (
 		toNumber(`${result[1]}1`) *
 		(toNumber(result[2]) * 3.6e12 +
-			toNumber(result[4] || "") * nanosecondsPerMinute +
-			toNumber(result[5] || "") * 1e9 +
-			toNumber((result[6] || "").padEnd(9, "0")) +
-			0)
+			toNumber(result[4] || 0) * nanosecondsPerMinute +
+			toNumber(result[5] || 0) * 1e9 +
+			toNumber((result[6] || "").padEnd(9, "0")))
 	);
 }
 
