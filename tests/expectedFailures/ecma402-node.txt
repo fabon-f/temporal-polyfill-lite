@@ -20,6 +20,7 @@ intl402/DateTimeFormat/prototype/formatToParts/temporal-objects-no-time-clip-wee
 intl402/DateTimeFormat/canonicalize-timezone.js
 intl402/DateTimeFormat/canonicalize-utc-timezone.js
 intl402/DateTimeFormat/constructor-options-calendar-islamic-fallback.js
+intl402/DateTimeFormat/constructor-options-calendar-islamic-rgsa-ignored.js
 intl402/DateTimeFormat/offset-timezone-no-unicode-minus-sign.js
 intl402/DateTimeFormat/prototype/format/timedatestyle-en.js
 intl402/DateTimeFormat/prototype/formatToParts/era.js
