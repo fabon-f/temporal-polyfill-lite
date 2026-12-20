@@ -469,8 +469,9 @@ export function isoLikeMonthDayToIsoReferenceDate(
 	overflow: Overflow,
 	isIso8601: boolean,
 ): IsoDateRecord {
+	// `year || 1972` is OK even when `year` is 0, because both year 0 and 1972 is a leap year
 	const result = regulateIsoDate(
-		fields[calendarFieldKeys.$year] ?? 1972,
+		fields[calendarFieldKeys.$year] || 1972,
 		fields[calendarFieldKeys.$month]!,
 		fields[calendarFieldKeys.$day]!,
 		overflow,
@@ -509,11 +510,13 @@ function calendarFieldKeysToIgnore(
 	calendar: SupportedCalendars,
 	fields: CalendarFieldsRecord,
 ): CalendarFieldKey[] {
+	assert(fields[calendarFieldKeys.$month] !== 0);
+	assert(fields[calendarFieldKeys.$day] !== 0);
 	const ignoredKeys: CalendarFieldKey[] = [];
-	if (fields[calendarFieldKeys.$month] !== undefined) {
+	if (fields[calendarFieldKeys.$month]) {
 		ignoredKeys.push(calendarFieldKeys.$monthCode);
 	}
-	if (fields[calendarFieldKeys.$monthCode] !== undefined) {
+	if (fields[calendarFieldKeys.$monthCode]) {
 		ignoredKeys.push(calendarFieldKeys.$month);
 	}
 	if (
@@ -526,9 +529,9 @@ function calendarFieldKeysToIgnore(
 	}
 	if (
 		calendarHasMidYearEras(calendar) &&
-		(fields[calendarFieldKeys.$day] !== undefined ||
-			fields[calendarFieldKeys.$month] !== undefined ||
-			fields[calendarFieldKeys.$monthCode] !== undefined)
+		(fields[calendarFieldKeys.$day] ||
+			fields[calendarFieldKeys.$month] ||
+			fields[calendarFieldKeys.$monthCode])
 	) {
 		ignoredKeys.push(calendarFieldKeys.$era, calendarFieldKeys.$eraYear);
 	}
@@ -539,22 +542,23 @@ function isoResolveFields(
 	fields: CalendarFieldsRecord,
 	type: typeof DATE | typeof YEAR_MONTH | typeof MONTH_DAY,
 ) {
+	assert(fields[calendarFieldKeys.$month] !== 0);
+	assert(fields[calendarFieldKeys.$day] !== 0);
 	const monthCode = fields[calendarFieldKeys.$monthCode];
 	if (type !== MONTH_DAY && fields[calendarFieldKeys.$year] === undefined) {
 		throwTypeError(missingField(calendarFieldKeys.$year));
 	}
-	if (type !== YEAR_MONTH && fields[calendarFieldKeys.$day] === undefined) {
+	if (type !== YEAR_MONTH && !fields[calendarFieldKeys.$day]) {
 		throwTypeError(missingField(calendarFieldKeys.$day));
 	}
-	if (monthCode === undefined && fields[calendarFieldKeys.$month] === undefined) {
+	if (!monthCode && !fields[calendarFieldKeys.$month]) {
 		throwTypeError(missingField("month, monthCode"));
 	}
 	if (monthCode) {
 		if (
 			monthCode[0] > 12 ||
 			monthCode[1] ||
-			(fields[calendarFieldKeys.$month] !== undefined &&
-				monthCode[0] !== fields[calendarFieldKeys.$month])
+			(fields[calendarFieldKeys.$month] && monthCode[0] !== fields[calendarFieldKeys.$month])
 		) {
 			throwRangeError(monthMismatch);
 		}
@@ -574,7 +578,9 @@ function nonIsoResolveFields(
 	const monthCode = fields[calendarFieldKeys.$monthCode];
 	const month = fields[calendarFieldKeys.$month];
 	const day = fields[calendarFieldKeys.$day];
-	if (type !== MONTH_DAY || monthCode === undefined || month !== undefined) {
+	assert(month !== 0);
+	assert(day !== 0);
+	if (type !== MONTH_DAY || !monthCode || month) {
 		// requires year component
 		if (
 			year === undefined &&
@@ -591,7 +597,7 @@ function nonIsoResolveFields(
 	) {
 		throwTypeError();
 	}
-	if (type !== YEAR_MONTH && day === undefined) {
+	if (type !== YEAR_MONTH && !day) {
 		throwTypeError(missingField("day"));
 	}
 	if (month === monthCode) {
@@ -623,7 +629,7 @@ function nonIsoResolveFields(
 				year,
 				constrainMonthCode(calendar, year, monthCode, overflowConstrain),
 			);
-			if (month !== undefined && month !== fields[calendarFieldKeys.$month]) {
+			if (month && month !== fields[calendarFieldKeys.$month]) {
 				throwRangeError(monthMismatch);
 			}
 		}
